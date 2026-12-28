@@ -8,15 +8,22 @@
 
 Provide the Excel source workbook for reviewing and preparing the project data.
 
-## 📄 File
+## 📄 Workbook
 
 - [`Supply_Chain_Source_Workbook.xlsx`](Supply_Chain_Source_Workbook.xlsx) - supplied source workbook.
 
+The workbook includes eight query connections for the project data domains. The Stage 01 workbook has seven named data sheets, so reconcile the source coverage before assuming all eight prepared CSVs originate from it.
+
 ## 🔎 Review workflow
 
-Open the workbook in Microsoft Excel and inspect its sheets and any Power Query connections before refreshing or changing data. The workbook is included as supplied; this README does not claim that every transformation is configured as a refreshable Power Query query.
+Open the workbook in Microsoft Excel and inspect its sheets, query names, applied steps and refresh behavior before changing data. The workbook is included as supplied; the query transformations have not been independently validated.
 
 Use the prepared CSVs in [`03_Data_Cleaning/Cleaned_Datasets/`](../03_Data_Cleaning/Cleaned_Datasets/) as the documented inputs to the later analysis stages.
+
+## 📘 Transformation documentation
+
+- [`Power_Query_Cleaning_and_Transformation_Guide.pdf`](Power_Query_Cleaning_and_Transformation_Guide.pdf) - shareable summary of workbook evidence, cleaning controls, recommended transformation workflow and validation caveats.
+- [`Power_Query_Cleaning_and_Transformation_Guide.md`](Power_Query_Cleaning_and_Transformation_Guide.md) - editable source for the PDF.
 
 ## ➡️ Next stage
 

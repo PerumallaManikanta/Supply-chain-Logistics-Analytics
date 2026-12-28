@@ -1,0 +1,112 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4971 >>
+stream
+0.055 0.145 0.235 rg 0 752 595 90 re f
+0.020 0.510 0.545 rg 0 748 595 4 re f
+1.000 1.000 1.000 rg BT /F2 18.0 Tf 48.0 805.0 Td (Power Query Data Cleaning & Transformation Guide) Tj ET
+0.860 0.930 0.960 rg BT /F1 10.0 Tf 48.0 779.0 Td (Supply Chain & Logistics Analytics | Stage 04 of 10) Tj ET
+0.020 0.360 0.430 rg BT /F2 13.0 Tf 48.0 700.0 Td (Purpose) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 675.0 Td (Summarize the available workbook evidence, the cleaning controls documented in the supplied Python) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 662.0 Td (routine, and a safe Power Query workflow for preparing the supply-chain tables.) Tj ET
+0.020 0.360 0.430 rg BT /F2 13.0 Tf 48.0 632.0 Td (Workbook evidence) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 607.0 Td (Supply_Chain_Source_Workbook.xlsx contains eight named query connections: orders, shipments,) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 594.0 Td (inventory, products, suppliers, carriers, warehouses and customer_complaints.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 572.0 Td (The Stage 01 source workbook, supply chain all datasets.xlsx, has seven named data sheets and does) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 559.0 Td (not include a customer_complaints sheet. Reconcile this source/workbook difference before treating) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 546.0 Td (that workbook as the source for all eight prepared CSVs.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 524.0 Td (The workbook contains query connections and loaded tables. The transformation logic and refresh) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 511.0 Td (behavior have not been independently audited; the steps below distinguish supplied Python behavior) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 498.0 Td (from a recommended Power Query workflow.) Tj ET
+0.020 0.360 0.430 rg BT /F2 13.0 Tf 48.0 468.0 Td (Cleaning controls in the supplied Python routine) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 443.0 Td (The following behaviors are visible in 03_Data_Cleaning/dataset_cleaning.py. They are Python) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 430.0 Td (cleaning steps, not verified Power Query steps:) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 408.0 Td (- Remove a byte-order mark and surrounding whitespace from column names; normalize names to) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 395.0 Td (  lowercase underscore style.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 379.0 Td (- Drop empty or Unnamed columns and fully blank rows.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 363.0 Td (- Trim text values and convert blank strings plus NA, N/A and NULL markers to missing values.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 347.0 Td (- Parse columns whose names contain date; count invalid date values.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 331.0 Td (- Coerce configured numeric fields to numbers and treat negative values as missing for fields) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 318.0 Td (  expected to be non-negative. Ratings are excluded from that non-negative rule.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 302.0 Td (- Count and remove exact duplicate rows.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 286.0 Td (- Save prepared CSVs with UTF-8 BOM encoding and write a cleaning audit.) Tj ET
+0.020 0.360 0.430 rg BT /F2 13.0 Tf 48.0 257.0 Td (Recommended Power Query workflow) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 232.0 Td (1. Connect to the intended workbook and select the correct sheets or tables. Keep the source layer) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 219.0 Td (   unchanged.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 203.0 Td (2. Promote headers only when the selected source has a header row; remove blank and unnamed) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 190.0 Td (   columns.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 174.0 Td (3. Standardize column names and trim text values. Replace only documented null markers.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 158.0 Td (4. Assign types by meaning: dates as dates, IDs as text where leading zeros matter, and measures) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 145.0 Td (   as numeric values.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 129.0 Td (5. Profile conversion errors and negative values. Correct or flag them rather than silently) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 116.0 Td (   discarding records.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 100.0 Td (6. Remove duplicate rows only after deciding whether exact-row or key-based duplicates are the) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 87.0 Td (   relevant rule.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 71.0 Td (7. Load each subject area to a separate table and compare output row counts with the expected) Tj ET
+0.400 0.450 0.500 rg BT /F1 8.0 Tf 48.0 26.0 Td (Supply Chain & Logistics Analytics  |  Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2859 >>
+stream
+0.100 0.300 0.400 rg BT /F2 8.3 Tf 48.0 808.0 Td (SUPPLY CHAIN & LOGISTICS ANALYTICS  |  POWER QUERY GUIDE) Tj ET
+0.020 0.510 0.545 RG 48 796 m 547 796 l S
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 770.0 Td (   dataset snapshot.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 754.0 Td (8. Record the query name, applied steps, source, refresh date and any exceptions.) Tj ET
+0.020 0.360 0.430 rg BT /F2 13.0 Tf 48.0 725.0 Td (Validation snapshot) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 700.0 Td (The checked-in prepared-CSV validation reports 14,330 rows across eight datasets, six missing) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 687.0 Td (cells in Suppliers, and no exact duplicate rows. It also reports 120 unmatched orders.product_id) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 674.0 Td (values, 199 unmatched shipments.order_id values and 5 unmatched products.supplier_id values. These) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 661.0 Td (are CSV validation results, not proof that the workbook's Power Query transformations produced the) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 648.0 Td (same results.) Tj ET
+0.020 0.360 0.430 rg BT /F2 13.0 Tf 48.0 618.0 Td (Analysis safeguards) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 593.0 Td (- Shipments may contain multiple records per order. Aggregate to the intended grain before) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 580.0 Td (  joining to order-level measures.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 564.0 Td (- Treat complaints as a separate fact table to avoid multiplying order or shipment totals.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 548.0 Td (- Preserve unmatched keys for investigation; do not silently drop them with inner joins.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 52.0 532.0 Td (- Freight currency is unspecified. Sales less freight is not net profit.) Tj ET
+0.020 0.360 0.430 rg BT /F2 13.0 Tf 48.0 503.0 Td (Reproducibility notes) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 478.0 Td (The supplied cleaning routine currently expects Supply chain & Logistics Analytics.xlsx beside the) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 465.0 Td (script and uses a different output-directory name. The Stage 01 workbook has a different filename) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 452.0 Td (and location. Update and verify those paths and the source sheet names before attempting a) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 439.0 Td (reproducible refresh.) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 417.0 Td (See 03_Data_Cleaning/README.md, 03_Data_Cleaning/dataset_cleaning.py and) Tj ET
+0.160 0.200 0.250 rg BT /F1 9.2 Tf 48.0 404.0 Td (validation/results/RESULTS.md for related implementation and evidence.) Tj ET
+0.400 0.450 0.500 rg BT /F1 8.0 Tf 48.0 26.0 Td (Supply Chain & Logistics Analytics  |  Page 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000005484 00000 n 
+0000005620 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+8530
+%%EOF

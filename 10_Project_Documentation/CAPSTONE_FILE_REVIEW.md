@@ -10,7 +10,7 @@
 | Prepared data | Eight CSVs in `03_Data_Cleaning/Cleaned_Datasets/` |
 | Profiling | Dataset audit CSV in `02_Data_Profiling/` |
 | Cleaning | `03_Data_Cleaning/dataset_cleaning.py` |
-| Excel preparation | `04_Excel_Power_Query/Supply_Chain_Source_Workbook.xlsx` |
+| Excel preparation | `04_Excel_Power_Query/Supply_Chain_Source_Workbook.xlsx` and Power Query cleaning/transformation guide (PDF and Markdown source) |
 | Excel analysis | Two workbooks in `05_Excel_Analysis/` |
 | MySQL analysis | Numbered SQL query file, Markdown companion and audit CSV in `06_MySQL_Analysis/` |
 | Power BI | CSV-based and MySQL-based PBIX reports in `07_Power_BI_Dashboard/` |

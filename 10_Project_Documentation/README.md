@@ -20,6 +20,8 @@ Keep the project's definitions, assumptions, file inventory and remaining valida
 
 Update these references when source files, schema, calculations or verified results change. The source workbook is in `01_Raw_Data/`; separate raw source CSVs are not included. The prepared CSVs and validation report are the current analysis references.
 
+Power Query workflow notes are maintained in [`04_Excel_Power_Query/Power_Query_Cleaning_and_Transformation_Guide.pdf`](../04_Excel_Power_Query/Power_Query_Cleaning_and_Transformation_Guide.pdf) and its [editable Markdown source](../04_Excel_Power_Query/Power_Query_Cleaning_and_Transformation_Guide.md).
+
 ## 🔗 Related evidence
 
 - [SQL analysis](../06_MySQL_Analysis/README.md)

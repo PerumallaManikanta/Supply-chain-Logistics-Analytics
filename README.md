@@ -15,7 +15,7 @@ Explore supply-chain performance across orders, shipments, inventory, products, 
 | 01 | [Raw Data](01_Raw_Data/README.md) | Source workbook |
 | 02 | [Data Profiling](02_Data_Profiling/README.md) | Dataset inventory and quality review |
 | 03 | [Data Cleaning](03_Data_Cleaning/README.md) | Cleaning script and prepared CSV datasets |
-| 04 | [Excel Power Query](04_Excel_Power_Query/README.md) | Source workbook and data-preparation stage |
+| 04 | [Excel Power Query](04_Excel_Power_Query/README.md) | Source workbook and cleaning/transformation guide |
 | 05 | [Excel Analysis](05_Excel_Analysis/README.md) | Workbook-based summaries and charts |
 | 06 | [MySQL Analysis](06_MySQL_Analysis/README.md) | Relational business questions and SQL |
 | 07 | [Power BI Dashboard](07_Power_BI_Dashboard/README.md) | CSV-based and MySQL-based reports |

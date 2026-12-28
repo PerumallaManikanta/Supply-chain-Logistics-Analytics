@@ -6,7 +6,7 @@
 
 - Source workbook in `01_Raw_Data/`, eight prepared CSV datasets and a dataset audit.
 - Cleaning script and CSV structural validation script with checked-in results.
-- Excel source workbook and two Excel analysis workbooks.
+- Excel source workbook, Power Query transformation guide and two Excel analysis workbooks.
 - MySQL question script and Markdown companion.
 - Two Power BI PBIX reports.
 - Streamlit app, Python requirements and public live dashboard.
