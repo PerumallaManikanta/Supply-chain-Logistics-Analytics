@@ -1,14 +1,14 @@
-# Supply Chain & Logistics Analytics
+# 📦 Supply Chain & Logistics Analytics
 
 **End-to-end data analytics capstone | Excel · MySQL · Python · Power BI**
 
 [Open the live Streamlit dashboard](https://supply-chain-logistics-analytics-jgqtnpv9rsvvka8x6wkilh.streamlit.app/)
 
-## Project objective
+## 🎯 Project objective
 
 Explore supply-chain performance across orders, shipments, inventory, products, suppliers, carriers, warehouses and customer complaints. The project packages data preparation, spreadsheet analysis, SQL, BI reports, a Python dashboard and project documentation.
 
-## Project stages
+## 🧭 Project stages
 
 | No. | Stage | Purpose |
 |---:|---|---|
@@ -25,7 +25,7 @@ Explore supply-chain performance across orders, shipments, inventory, products, 
 
 Supporting material: [validation](validation/README.md) · [visual assets](assets/README.md)
 
-## Prepared dataset
+## 📊 Prepared dataset
 
 The eight included CSV files contain 14,330 rows and 72 columns in total.
 
@@ -42,7 +42,7 @@ The eight included CSV files contain 14,330 rows and 72 columns in total.
 
 The files are in [`03_Data_Cleaning/Cleaned_Datasets/`](03_Data_Cleaning/Cleaned_Datasets/). A source workbook, `supply chain all datasets.xlsx`, is in `01_Raw_Data/`; separate raw source CSV files are not included.
 
-## Validation and interpretation
+## ✅ Validation and interpretation
 
 The structural validation snapshot reports six missing cells in Suppliers and no exact duplicate rows. It also reports 120 unmatched distinct `orders.product_id` values, 199 unmatched `shipments.order_id` values and 5 unmatched `products.supplier_id` values. See [validation results](validation/results/RESULTS.md).
 
@@ -52,7 +52,7 @@ The structural validation snapshot reports six missing cells in Suppliers and no
 - Sales less freight is not net profit; relevant cost components are missing.
 - The validation script checks CSV structure and selected relationships; it does not validate MySQL execution, Power BI measures or business rules.
 
-## Run the dashboard locally
+## 🚀 Run the dashboard locally
 
 From the repository root:
 
@@ -63,10 +63,10 @@ python -m streamlit run 08_Python_Analysis/streamlit_analytics_app.py
 
 Keep the repository directory structure intact so the app can find the prepared CSVs.
 
-## Tools
+## 🛠️ Tools
 
 Microsoft Excel · MySQL 8.0 · Python · pandas · Streamlit · Microsoft Power BI Desktop
 
-## Project status
+## 📌 Project status
 
 Project files, a source workbook, two PBIX reports, Excel workbooks, SQL analysis, a Streamlit app, the presentation and CSV validation evidence are included. Review [Project Status](10_Project_Documentation/PROJECT_STATUS.md) for checks that still require execution or authentic Power BI evidence.

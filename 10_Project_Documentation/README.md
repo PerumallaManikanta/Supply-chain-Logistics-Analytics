@@ -1,14 +1,14 @@
-# 10 · Project Documentation | Reference Hub
+# 📚 10 · Project Documentation | Reference Hub
 
 **Supply Chain & Logistics Analytics · Stage 10 of 10**
 
 [Project home](../README.md) · Previous: [Final Report](../09_Final_Report/README.md)
 
-## Objective
+## 🎯 Objective
 
 Keep the project's definitions, assumptions, file inventory and remaining validation work in one reference location.
 
-## Documentation index
+## 📑 Documentation index
 
 | File | Purpose |
 |---|---|
@@ -20,7 +20,7 @@ Keep the project's definitions, assumptions, file inventory and remaining valida
 
 Update these references when source files, schema, calculations or verified results change. The raw source files are not included; the prepared CSVs and validation report are the available data references.
 
-## Related evidence
+## 🔗 Related evidence
 
 - [SQL analysis](../06_MySQL_Analysis/README.md)
 - [CSV validation](../validation/README.md)
