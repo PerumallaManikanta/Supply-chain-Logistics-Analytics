@@ -2,7 +2,7 @@
 
 [Project home](../README.md) · [Documentation index](README.md) · [Validation results](../validation/results/RESULTS.md)
 
-The repository includes eight prepared CSV datasets. Confirm exact headers and types in each CSV before importing or writing queries; raw source files are not included.
+The repository includes a source workbook in `01_Raw_Data/` and eight prepared CSV datasets in `03_Data_Cleaning/Cleaned_Datasets/`. Confirm exact headers and types in each prepared CSV before importing or writing queries; separate raw source CSVs are not included.
 
 | Dataset | File | Rows | Columns | Typical grain |
 |---|---|---:|---:|---|

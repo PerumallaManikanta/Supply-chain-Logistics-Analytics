@@ -7,7 +7,7 @@
 
 ## Dataset scope
 
-The CSV-derived baseline uses eight prepared datasets (14,330 rows and 72 columns total). Original raw source files and a complete MySQL schema export are not included.
+The CSV-derived baseline uses eight prepared datasets (14,330 rows and 72 columns total). A source workbook is in `01_Raw_Data/`; separate raw source CSVs and a complete MySQL schema export are not included.
 
 ## Business questions and CSV-derived baseline
 

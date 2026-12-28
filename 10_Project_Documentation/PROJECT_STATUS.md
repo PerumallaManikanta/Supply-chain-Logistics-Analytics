@@ -4,7 +4,7 @@
 
 ## Included
 
-- Eight prepared CSV datasets and a dataset audit.
+- Source workbook in `01_Raw_Data/`, eight prepared CSV datasets and a dataset audit.
 - Cleaning script and CSV structural validation script with checked-in results.
 - Excel source workbook and two Excel analysis workbooks.
 - MySQL question script and Markdown companion.
@@ -14,7 +14,7 @@
 
 ## Known boundaries
 
-- Original raw source files are not included.
+- Separate raw source CSVs are not included. The source workbook is present, but its filename and location do not match the workbook path currently expected by the cleaning script.
 - CSV validation reports 14,330 rows, 72 columns, six missing cells, no exact duplicate rows, and selected unmatched keys. It does not validate business rules.
 - MySQL queries have not been verified against a live schema in this repository; no complete database dump or schema-creation script is included.
 - Power BI refresh, measures and visuals still require review in Power BI Desktop. Genuine report screenshots are not included.
@@ -22,7 +22,7 @@
 
 ## Recommended next checks
 
-1. Confirm the cleaning-script paths and document the raw input if it becomes available.
+1. Update and verify the cleaning-script source/output paths if the Stage 01 workbook is intended as its input.
 2. Import the prepared CSVs into MySQL, verify schema and run the numbered SQL questions.
 3. Open both PBIX files, configure data sources, and validate relationships, filters and measures.
 4. Reconcile Excel and presentation metrics against results at matching data grain.

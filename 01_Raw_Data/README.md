@@ -10,11 +10,13 @@ Identify and document the original source-data handoff before profiling or trans
 
 ## Files
 
-No raw source files are included in this repository. The current analysis starts from the eight prepared CSVs in [`03_Data_Cleaning/Cleaned_Datasets/`](../03_Data_Cleaning/Cleaned_Datasets/).
+- [`supply chain all datasets.xlsx`](<supply chain all datasets.xlsx>) - source workbook added to this stage.
+
+The eight prepared CSVs used by the downstream analysis are in [`03_Data_Cleaning/Cleaned_Datasets/`](../03_Data_Cleaning/Cleaned_Datasets/). Separate raw source CSV files are not included.
 
 ## Data handling
 
-If original files are added later, preserve an untouched copy, record the source and extraction date, and verify that the files may be shared publicly. Do not commit credentials or personal information.
+Keep the source workbook unchanged. The cleaning script currently expects a differently named workbook in the cleaning-script folder; see [03 · Data Cleaning](../03_Data_Cleaning/README.md) before attempting to reproduce its run. Verify that any source data may be shared publicly and contains no credentials or private information.
 
 ## Next stage
 

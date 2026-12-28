@@ -12,7 +12,7 @@ Explore supply-chain performance across orders, shipments, inventory, products, 
 
 | No. | Stage | Purpose |
 |---:|---|---|
-| 01 | [Raw Data](01_Raw_Data/README.md) | Source-data handoff; raw files are not included |
+| 01 | [Raw Data](01_Raw_Data/README.md) | Source workbook |
 | 02 | [Data Profiling](02_Data_Profiling/README.md) | Dataset inventory and quality review |
 | 03 | [Data Cleaning](03_Data_Cleaning/README.md) | Cleaning script and prepared CSV datasets |
 | 04 | [Excel Power Query](04_Excel_Power_Query/README.md) | Source workbook and data-preparation stage |
@@ -40,7 +40,7 @@ The eight included CSV files contain 14,330 rows and 72 columns in total.
 | Warehouses | 20 | 6 |
 | Customer complaints | 450 | 9 |
 
-The files are in [`03_Data_Cleaning/Cleaned_Datasets/`](03_Data_Cleaning/Cleaned_Datasets/). Raw source files are not included.
+The files are in [`03_Data_Cleaning/Cleaned_Datasets/`](03_Data_Cleaning/Cleaned_Datasets/). A source workbook, `supply chain all datasets.xlsx`, is in `01_Raw_Data/`; separate raw source CSV files are not included.
 
 ## Validation and interpretation
 
@@ -69,4 +69,4 @@ Microsoft Excel · MySQL 8.0 · Python · pandas · Streamlit · Microsoft Power
 
 ## Project status
 
-Project files, two PBIX reports, Excel workbooks, SQL analysis, a Streamlit app, the presentation and CSV validation evidence are included. Review [Project Status](10_Project_Documentation/PROJECT_STATUS.md) for checks that still require execution or authentic Power BI evidence.
+Project files, a source workbook, two PBIX reports, Excel workbooks, SQL analysis, a Streamlit app, the presentation and CSV validation evidence are included. Review [Project Status](10_Project_Documentation/PROJECT_STATUS.md) for checks that still require execution or authentic Power BI evidence.

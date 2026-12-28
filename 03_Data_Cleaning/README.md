@@ -19,7 +19,7 @@ The prepared files contain 14,330 rows and 72 columns in total. See the [dataset
 
 ## Reproducibility
 
-The raw source files are not included. The supplied script refers to source and output paths that may not match this repository layout; inspect and update those paths before rerunning it. The included CSVs are the current inputs for the analysis stages.
+The source workbook [`supply chain all datasets.xlsx`](<../01_Raw_Data/supply chain all datasets.xlsx>) is included, but separate raw CSVs are not. The supplied script currently expects `Supply chain & Logistics Analytics.xlsx` beside the script and uses a different output-directory name. Update those paths to match this repository and verify the workbook sheet names before rerunning it. The included CSVs are the current inputs for the analysis stages.
 
 ## Next stage
 

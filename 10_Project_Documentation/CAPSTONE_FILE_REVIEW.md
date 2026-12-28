@@ -6,6 +6,7 @@
 
 | Area | Included files |
 |---|---|
+| Source data | `01_Raw_Data/supply chain all datasets.xlsx` |
 | Prepared data | Eight CSVs in `03_Data_Cleaning/Cleaned_Datasets/` |
 | Profiling | Dataset audit CSV in `02_Data_Profiling/` |
 | Cleaning | `03_Data_Cleaning/dataset_cleaning.py` |
@@ -19,7 +20,7 @@
 
 ## Data availability
 
-The public repository contains the eight prepared CSVs (14,330 rows and 72 columns total). Original raw source files are not included. The `01_Raw_Data/` folder README explains this boundary.
+The public repository contains the source workbook and eight prepared CSVs (14,330 rows and 72 columns total). Separate raw source CSV files are not included. The `01_Raw_Data/` folder README describes the workbook.
 
 The validation snapshot reports six missing cells in Suppliers, no exact duplicate rows, and unmatched keys between Orders and Products, Shipments and Orders, and Products and Suppliers. See [`../validation/results/RESULTS.md`](../validation/results/RESULTS.md) for counts.
 
@@ -29,4 +30,4 @@ The validation snapshot reports six missing cells in Suppliers, no exact duplica
 - The SQL question script is included, but a MySQL database dump and complete schema-creation script are not.
 - The PBIX reports are included, but refresh, measures and visuals have not been independently validated here. No genuine Power BI screenshots are currently included.
 - Excel workbooks and the capstone presentation are included; reconcile their measures with validated outputs before using them as decision evidence.
-- The cleaning script's source and output paths should be checked before rerunning because the original raw input files are not in this repository.
+- The cleaning script expects a differently named workbook beside the script and a differently named output folder. Update and verify those paths before rerunning with the workbook in `01_Raw_Data/`.
