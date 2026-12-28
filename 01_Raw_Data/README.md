@@ -16,7 +16,8 @@ The eight prepared CSVs used by the downstream analysis are in [`03_Data_Cleanin
 
 ## 🔐 Data handling
 
-Keep the source workbook unchanged. The cleaning script currently expects a differently named workbook in the cleaning-script folder; see [03 · Data Cleaning](../03_Data_Cleaning/README.md) before attempting to reproduce its run. Verify that any source data may be shared publicly and contains no credentials or private information.
+Keep the source workbook unchanged. The cleaning script currently expects a differently named workbook in the cleaning-script folder; see 
+[03 · Data Cleaning](../03_Data_Cleaning/README.md) before attempting to reproduce its run. Verify that any source data may be shared publicly and contains no credentials or private information.
 
 ## ➡️ Next stage
 
