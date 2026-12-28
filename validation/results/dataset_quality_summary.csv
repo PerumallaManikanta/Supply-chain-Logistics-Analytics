@@ -1,0 +1,9 @@
+dataset,rows,columns,missing_cells,exact_duplicate_rows
+orders,5885,11,0,0
+shipments,6000,13,0,0
+inventory,1500,9,0,0
+products,300,8,0,0
+suppliers,145,10,6,0
+carriers,30,6,0,0
+warehouses,20,6,0,0
+customer_complaints,450,9,0,0

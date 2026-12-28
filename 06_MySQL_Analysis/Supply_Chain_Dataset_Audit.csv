@@ -1,0 +1,9 @@
+table,rows,columns,exact_duplicate_rows,missing_cells
+carriers,30,6,0,0
+customer_complaints,450,9,0,0
+inventory,1500,9,0,0
+orders,5885,11,0,0
+products,300,8,0,0
+shipments,6000,13,0,0
+suppliers,145,10,0,6
+warehouses,20,6,0,0
