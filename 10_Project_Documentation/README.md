@@ -18,7 +18,7 @@ Keep the project's definitions, assumptions, file inventory and remaining valida
 | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | Included assets and outstanding verification |
 | [`QUERY_INDEX.md`](QUERY_INDEX.md) | Map of SQL analysis themes and query locations |
 
-Update these references when source files, schema, calculations or verified results change. The raw source files are not included; the prepared CSVs and validation report are the available data references.
+Update these references when source files, schema, calculations or verified results change. The source workbook is in `01_Raw_Data/`; separate raw source CSVs are not included. The prepared CSVs and validation report are the current analysis references.
 
 ## 🔗 Related evidence
 
