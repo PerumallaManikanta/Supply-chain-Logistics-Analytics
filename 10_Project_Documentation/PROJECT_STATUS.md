@@ -1,21 +1,29 @@
-# Project Status and Remaining Evidence
+# Project Status | Supply Chain & Logistics Analytics
 
-## Organized in this repository
-- Eight raw CSV datasets and eight prepared CSV datasets
-- Dataset audit and file review
-- SQL business-question script and explanation
-- Two Excel analysis workbooks, including the Pivot Analysis workbook
-- Two Power BI PBIX reports
-- Python Streamlit analytics script and cleaning script
-- Capstone presentation
-- Stage-based README documentation, data dictionary and KPI reference
+[Project home](../README.md) · [Documentation index](README.md) · [Validation results](../validation/results/RESULTS.md)
 
-## Still required before claiming final completion
-- Run and record final end-to-end validation against the actual MySQL schema.
-- Verify the Python scripts run from this repository layout; update local data paths where noted.
-- Open and validate both PBIX files in Power BI Desktop.
-- Export genuine Power BI screenshots / PDF pages and add them to `assets/`.
-- Reconcile final report statements and KPI values with validated outputs.
-- Add actual SQL result exports and a dated validation report.
+## Included
 
-This status distinguishes files that are present from tasks that still require execution or user-provided evidence.
+- Eight prepared CSV datasets and a dataset audit.
+- Cleaning script and CSV structural validation script with checked-in results.
+- Excel source workbook and two Excel analysis workbooks.
+- MySQL question script and Markdown companion.
+- Two Power BI PBIX reports.
+- Streamlit app, Python requirements and public live dashboard.
+- Capstone presentation and stage-based documentation.
+
+## Known boundaries
+
+- Original raw source files are not included.
+- CSV validation reports 14,330 rows, 72 columns, six missing cells, no exact duplicate rows, and selected unmatched keys. It does not validate business rules.
+- MySQL queries have not been verified against a live schema in this repository; no complete database dump or schema-creation script is included.
+- Power BI refresh, measures and visuals still require review in Power BI Desktop. Genuine report screenshots are not included.
+- Re-run or reconcile workbook and presentation figures against current validated outputs before making business claims.
+
+## Recommended next checks
+
+1. Confirm the cleaning-script paths and document the raw input if it becomes available.
+2. Import the prepared CSVs into MySQL, verify schema and run the numbered SQL questions.
+3. Open both PBIX files, configure data sources, and validate relationships, filters and measures.
+4. Reconcile Excel and presentation metrics against results at matching data grain.
+5. Add genuine report exports to `assets/` after review.

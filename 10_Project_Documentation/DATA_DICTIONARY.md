@@ -1,16 +1,33 @@
 # Data Dictionary | Supply Chain & Logistics Analytics
 
-The project contains eight subject areas. The supplied source files and cleaned CSVs are the authoritative place to confirm exact column names and data types.
+[Project home](../README.md) · [Documentation index](README.md) · [Validation results](../validation/results/RESULTS.md)
 
-| Dataset | Analytical role | Typical grain |
-|---|---|---|
-| Orders | Order demand, value and status | One row per order (confirm key uniqueness) |
-| Shipments | Dispatch, delivery, distance and freight | One row per shipment record; multiple records may map to an order |
-| Inventory | Stock, reorder and safety-stock position | Product / warehouse inventory record |
-| Products | Product attributes and supplier mapping | One row per product |
-| Suppliers | Supplier attributes and status | One row per supplier |
-| Carriers | Carrier attributes | One row per carrier |
-| Warehouses | Warehouse attributes and capacity | One row per warehouse |
-| Customer complaints | Service issue and resolution details | One row per complaint |
+The repository includes eight prepared CSV datasets. Confirm exact headers and types in each CSV before importing or writing queries; raw source files are not included.
 
-**Relationship caution:** Validate primary and foreign keys against the actual CSV headers and database schema. The project review records unmatched IDs; do not assume referential integrity.
+| Dataset | File | Rows | Columns | Typical grain |
+|---|---|---:|---:|---|
+| Orders | [`orders.csv`](../03_Data_Cleaning/Cleaned_Datasets/orders.csv) | 5,885 | 11 | One row per order; verify order ID uniqueness |
+| Shipments | [`shipments.csv`](../03_Data_Cleaning/Cleaned_Datasets/shipments.csv) | 6,000 | 13 | One row per shipment record; multiple records may map to an order |
+| Inventory | [`inventory.csv`](../03_Data_Cleaning/Cleaned_Datasets/inventory.csv) | 1,500 | 9 | Product / warehouse inventory record |
+| Products | [`products.csv`](../03_Data_Cleaning/Cleaned_Datasets/products.csv) | 300 | 8 | One row per product |
+| Suppliers | [`suppliers.csv`](../03_Data_Cleaning/Cleaned_Datasets/suppliers.csv) | 145 | 10 | One row per supplier |
+| Carriers | [`carriers.csv`](../03_Data_Cleaning/Cleaned_Datasets/carriers.csv) | 30 | 6 | One row per carrier |
+| Warehouses | [`warehouses.csv`](../03_Data_Cleaning/Cleaned_Datasets/warehouses.csv) | 20 | 6 | One row per warehouse |
+| Customer complaints | [`customer_complaints.csv`](../03_Data_Cleaning/Cleaned_Datasets/customer_complaints.csv) | 450 | 9 | One row per complaint |
+
+## Relationship map
+
+- `orders.product_id` → `products.product_id`
+- `orders.warehouse_id` → `warehouses.warehouse_id`
+- `shipments.order_id` → `orders.order_id`
+- `shipments.carrier_id` → `carriers.carrier_id`
+- `customer_complaints.order_id` → `orders.order_id`
+- `inventory.product_id` → `products.product_id`
+- `inventory.warehouse_id` → `warehouses.warehouse_id`
+- `products.supplier_id` → `suppliers.supplier_id`
+
+## Data-quality notes
+
+The checked-in validation results report 120 unmatched distinct order product IDs, 199 unmatched shipment order IDs, 5 unmatched product supplier IDs and six missing cells in Suppliers. Do not assume referential integrity; retain and investigate unmatched records when appropriate.
+
+Shipments and complaints are separate fact tables. Aggregate each to the intended grain before combining measures with orders.

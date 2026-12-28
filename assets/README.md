@@ -1,5 +1,17 @@
-# Visual Assets
+# Visual Assets | Report Evidence
 
-Place genuine exported Power BI report pages, data model screenshots, and other project evidence here. Suggested names: `powerbi_supply_chain_performance.png`, `powerbi_carrier_logistics.png`, `powerbi_profitability.png`, `powerbi_inventory.png`, and `powerbi_supplier.png`.
+[Project home](../README.md) · Related stage: [Power BI Dashboard](../07_Power_BI_Dashboard/README.md)
 
-Do not upload screenshots containing credentials, connection strings, private customer information or secrets.
+## Purpose
+
+Store genuine visual evidence that supports the project presentation, such as exported Power BI report pages or diagrams.
+
+## Current contents
+
+No report screenshots are currently included. Export the actual report pages from Power BI Desktop before adding them here; do not use mockups as evidence of report output.
+
+## Publishing checklist
+
+- Confirm that each image reflects the current PBIX file.
+- Use a descriptive filename and link it from the relevant project README.
+- Remove credentials, connection strings and private information before publishing.

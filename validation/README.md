@@ -1,11 +1,27 @@
 # Validation | Reproducibility & Quality Checks
 
-This folder contains a reproducible CSV-level validation script and its generated evidence. The project review identified relationship-integrity risks; the script checks row counts, missing cells, exact duplicates and selected key relationships.
+[Project home](../README.md) · Related stage: [Data Profiling](../02_Data_Profiling/README.md)
 
-## Final checks to complete
-1. Run `python validation/validate_project.py` from the repository root; inspect `validation/results/RESULTS.md`.
-2. Execute every SQL query against the final MySQL schema and save actual result exports.
-3. Reconcile SQL outputs with Excel / Power BI totals at matching data grain.
-4. Confirm KPI definitions, filters, date logic and denominators.
-5. Open both PBIX files in Power BI Desktop and verify refresh, relationships, measures and visuals.
-6. Save a dated validation result and document any unresolved exceptions.
+## Objective
+
+Run structural checks on the prepared CSVs and retain a readable report of the results.
+
+## Files
+
+- [`validate_project.py`](validate_project.py) - CSV validation script.
+- [`results/RESULTS.md`](results/RESULTS.md) - generated row, column, missing-value, duplicate and relationship summary.
+- `results/dataset_quality_summary.csv` and `results/relationship_integrity_summary.csv` - machine-readable results.
+
+## Run
+
+From the repository root:
+
+```powershell
+python validation/validate_project.py
+```
+
+The script checks the prepared CSVs. It does not execute the MySQL query bank, validate Power BI measures, prove business-rule correctness or reconcile the final presentation.
+
+## Current snapshot
+
+The checked-in results report 14,330 rows, 72 columns, six missing cells and zero exact duplicate rows. Relationship exceptions are documented in [`results/RESULTS.md`](results/RESULTS.md). Rerun the script after changing the CSVs and review the output before replacing the checked-in evidence.

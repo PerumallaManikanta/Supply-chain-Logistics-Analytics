@@ -1,37 +1,29 @@
-# Supply Chain & Logistics Analytics — SQL Business Questions & Answers
+# Supply Chain & Logistics Analytics | SQL Business Questions
+
+[Project home](../README.md) · [MySQL stage](README.md) · [Query index](../10_Project_Documentation/QUERY_INDEX.md)
 
 **SQL dialect:** MySQL 8.0  
-**Tables:** `orders`, `shipments`, `products`, `suppliers`, `warehouses`, `carriers`, `inventory`, `customer_complaints`
+**Expected tables:** `orders`, `shipments`, `products`, `suppliers`, `warehouses`, `carriers`, `inventory`, `customer_complaints`
 
 ## Dataset scope
 
-| Table | Rows | Columns |
-|---|---:|---:|
-| carriers | 30 | 6 |
-| customer_complaints | 450 | 9 |
-| inventory | 1,500 | 9 |
-| orders | 5,885 | 11 |
-| products | 300 | 8 |
-| shipments | 6,000 | 13 |
-| suppliers | 145 | 10 |
-| warehouses | 20 | 6 |
-| **Total** | **14,330** | **72** |
+The CSV-derived baseline uses eight prepared datasets (14,330 rows and 72 columns total). Original raw source files and a complete MySQL schema export are not included.
 
-## Business questions and baseline answers
+## Business questions and CSV-derived baseline
 
-The companion `.sql` file contains 28 runnable MySQL questions. The following baseline answers are calculated directly from the uploaded CSVs; queries that depend on a particular aggregation/filter should be run in MySQL to reproduce the exact result.
+The companion `.sql` file contains numbered MySQL questions. Values below are calculated from the included prepared CSVs; SQL results should be run against the intended schema before claiming the queries have been executed or verified.
 
-| Question | Baseline answer from uploaded files |
+| Question | Baseline from included CSVs |
 |---|---|
 | How many orders are recorded? | 5,885 |
 | How many distinct customers appear in Orders? | 1,188 |
 | How many shipment records are available? | 6,000 |
-| How many distinct complaint records are available? | 450 |
+| How many complaint records are available? | 450 |
 | Which complaint category is most frequent? | Damaged goods (139), followed by Late delivery (132) |
 | What is average complaint resolution time? | Approximately 8.25 days |
-| What is total freight spend? | ₹68,648,968.33 |
+| What is total freight? | 68,648,968.33 freight units; source currency is unspecified |
 | What is total shipment distance? | 7,352,684 km |
-| What is weighted freight cost per kilometre? | Approximately ₹9.34/km |
+| What is weighted freight per kilometre? | Approximately 9.34 freight units/km; currency is unspecified |
 | How many inventory records are below reorder point? | 126 |
 | How many inventory records are at or below safety stock? | 496 |
 | How many inventory records have zero or negative stock? | 1 |
@@ -39,18 +31,16 @@ The companion `.sql` file contains 28 runnable MySQL questions. The following ba
 | What is average supplier rating? | Approximately 3.50 |
 | What is average supplier lead time? | Approximately 15.86 days |
 
-## Data-quality findings to disclose
+## Data-quality findings
 
-These findings are important for a credible project. Do not hide them or silently delete the affected records.
-
-1. **Orders → Products:** 120 distinct product IDs used by Orders have no match in Products. Queries should use `LEFT JOIN` when the goal is to retain all orders.
-2. **Shipments → Orders:** 199 shipment rows refer to order IDs not found in Orders.
-3. **Products → Suppliers:** 5 distinct supplier IDs referenced by Products have no match in Suppliers.
-4. **Suppliers:** 6 missing cells exist in the supplied Suppliers CSV.
-5. **Order status:** the Orders table includes `Unknown` (545 rows), as well as Cancelled and Returned statuses. State clearly which statuses are included in any sales KPI.
-6. **Shipment date checks:** use SQL question Q24 to identify delivery dates earlier than shipment dates before interpreting delivery-duration metrics.
-7. **Profit limitation:** product cost, labor, storage, refunds and other operating costs are not supplied. Therefore, do not call sales less freight “net profit”; at most, describe it as an estimated contribution after freight.
-8. **Inventory timing:** inventory snapshots extend into 2026, while the order history ends in 2025. Do not assume the tables share the same observation window.
+1. 120 distinct product IDs in Orders have no match in Products.
+2. 199 shipment rows refer to order IDs not found in Orders.
+3. 5 distinct supplier IDs referenced by Products have no match in Suppliers.
+4. Suppliers contains six missing cells.
+5. Orders includes `Unknown` status values as well as Cancelled and Returned statuses. State which statuses are included in each sales measure.
+6. Review delivery-date ordering before interpreting duration metrics.
+7. Product cost and several other cost components are unavailable. Sales less freight is not net profit.
+8. Inventory snapshots extend into 2026 while order history ends in 2025; do not assume both tables describe the same time window.
 
 ## Relationship map
 
@@ -63,12 +53,12 @@ These findings are important for a credible project. Do not hide them or silentl
 - `inventory.warehouse_id` → `warehouses.warehouse_id`
 - `products.supplier_id` → `suppliers.supplier_id`
 
-**Join caution:** `shipments` can contain multiple rows per order, and `customer_complaints` should be treated as a separate fact table. Joining both to Orders at once can multiply rows and inflate totals. Aggregate each fact table to the required grain before combining measures.
+**Join caution:** Shipments can contain multiple rows per order, and complaints are a separate fact table. Aggregate each fact table to the required grain before combining measures to avoid row multiplication.
 
 ## How to use
 
-1. Create/import the eight CSVs as MySQL tables using the table names above.
-2. Open `Supply_Chain_SQL_Business_Questions_Answers.sql` in MySQL Workbench.
-3. Run each numbered query independently.
-4. Compare the results with the baseline values above where applicable.
-5. Export query result screenshots or CSVs for your GitHub documentation.
+1. Import the eight prepared CSVs into a MySQL 8.0 schema using the expected table names.
+2. Review [`Supply_Chain_SQL_Business_Questions_Answers.sql`](Supply_Chain_SQL_Business_Questions_Answers.sql).
+3. Validate table names, columns and query assumptions against the actual schema.
+4. Run each numbered query independently and compare only like-for-like CSV baselines.
+5. Record the database version, filters and any differences when publishing SQL results.

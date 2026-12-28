@@ -1,15 +1,30 @@
 # 02 · Data Profiling | Quality Assessment
 
-**Objective:** Understand dataset size, structure and known integrity risks before analysis.
+**Supply Chain & Logistics Analytics · Stage 02 of 10**
 
-## Evidence
-- `Supply_Chain_Dataset_Audit.csv` — dataset-level audit summary.
+[Project home](../README.md) · Previous: [Raw Data](../01_Raw_Data/README.md) · Next: [Data Cleaning](../03_Data_Cleaning/README.md)
 
-## Known issues from the project review
-- 120 distinct product IDs in Orders do not match Products.
-- 199 shipment rows reference order IDs not found in Orders.
-- Five supplier IDs in Products do not match Suppliers.
-- Six missing cells were identified in Suppliers.
-- No exact duplicate rows were identified in the eight prepared datasets.
+## Objective
 
-Investigate these exceptions before relying on cross-table results.
+Review the prepared datasets' size, missing values, duplicate rows and key relationships before interpreting results.
+
+## Files
+
+- [`Supply_Chain_Dataset_Audit.csv`](Supply_Chain_Dataset_Audit.csv) - dataset-level audit summary.
+- [`validation/results/RESULTS.md`](../validation/results/RESULTS.md) - reproducible structural checks and relationship results.
+
+## Quality snapshot
+
+Across the eight prepared CSVs, the snapshot reports 14,330 rows, 72 columns, six missing cells (all in Suppliers) and no exact duplicate rows. It also identifies:
+
+- 120 distinct order product IDs without a matching product.
+- 199 shipment rows whose order IDs do not match an order.
+- 5 distinct product supplier IDs without a matching supplier.
+
+## Interpretation
+
+Use left joins when unmatched records must remain visible. Review table grain before joining facts; shipment and complaint records can multiply order-level measures. These checks do not establish that business rules or downstream calculations are correct.
+
+## Next stage
+
+Continue to [03 · Data Cleaning](../03_Data_Cleaning/README.md) for the supplied script and prepared CSVs.

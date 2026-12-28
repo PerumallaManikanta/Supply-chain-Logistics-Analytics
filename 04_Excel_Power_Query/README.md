@@ -1,5 +1,23 @@
 # 04 · Excel Power Query | Data Preparation
 
-**Objective:** Store the supplied Excel source workbook used in the project workflow.
+**Supply Chain & Logistics Analytics · Stage 04 of 10**
 
-Open `Supply_Chain_Source_Workbook.xlsx` in Excel and inspect its source sheets. The workbook is included as supplied; no claim is made here that every transformation is represented as a refreshable Power Query query.
+[Project home](../README.md) · Previous: [Data Cleaning](../03_Data_Cleaning/README.md) · Next: [Excel Analysis](../05_Excel_Analysis/README.md)
+
+## Objective
+
+Provide the Excel source workbook for reviewing and preparing the project data.
+
+## File
+
+- [`Supply_Chain_Source_Workbook.xlsx`](Supply_Chain_Source_Workbook.xlsx) - supplied source workbook.
+
+## Review workflow
+
+Open the workbook in Microsoft Excel and inspect its sheets and any Power Query connections before refreshing or changing data. The workbook is included as supplied; this README does not claim that every transformation is configured as a refreshable Power Query query.
+
+Use the prepared CSVs in [`03_Data_Cleaning/Cleaned_Datasets/`](../03_Data_Cleaning/Cleaned_Datasets/) as the documented inputs to the later analysis stages.
+
+## Next stage
+
+Continue to [05 · Excel Analysis](../05_Excel_Analysis/README.md).

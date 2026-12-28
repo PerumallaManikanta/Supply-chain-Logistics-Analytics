@@ -1,15 +1,17 @@
 # SQL Query Index
 
-The complete query text is in `../06_MySQL_Analysis/Supply_Chain_SQL_Business_Questions_Answers.sql` and the corresponding business explanations are in the Markdown companion file.
+[Project home](../README.md) · [Documentation index](README.md) · [MySQL stage](../06_MySQL_Analysis/README.md)
 
-| Analysis area | Example question themes |
+The numbered query text is maintained in [`06_MySQL_Analysis/Supply_Chain_SQL_Business_Questions_Answers.sql`](../06_MySQL_Analysis/Supply_Chain_SQL_Business_Questions_Answers.sql). Explanations and CSV-derived baseline findings are in [`Supply_Chain_SQL_Business_Questions_Answers.md`](../06_MySQL_Analysis/Supply_Chain_SQL_Business_Questions_Answers.md).
+
+| Analysis area | Question themes |
 |---|---|
 | Orders | Order status, priority, warehouse and demand patterns |
-| Shipments | Shipment status, delivery delays and freight |
-| Carriers | Carrier-level volume and service performance |
+| Shipments | Shipment status, delivery timing, distance and freight |
+| Carriers | Carrier volume and service performance |
 | Complaints | Complaint category, severity and resolution |
-| Inventory | Stock position, reorder and safety-stock risk |
-| Suppliers / Products | Supplier status and product mix |
-| Data quality | Missing, unmatched and duplicate key checks |
+| Inventory | Stock position, reorder point and safety-stock risk |
+| Suppliers and products | Supplier status, product mix and relationships |
+| Data quality | Missing, unmatched and duplicate-key checks |
 
-Check the SQL file for the exact numbered query list and validate table names against your MySQL schema before running.
+Check the SQL file for its exact numbered questions. The queries assume the relevant tables already exist in MySQL; validate table and column names against your schema before execution.

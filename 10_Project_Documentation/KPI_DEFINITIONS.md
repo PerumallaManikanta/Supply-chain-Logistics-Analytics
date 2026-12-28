@@ -1,17 +1,19 @@
 # KPI Definitions | Working Reference
 
-Use these definitions only after confirming the exact columns and business rules in the supplied data.
+[Project home](../README.md) · [Documentation index](README.md) · [Data dictionary](DATA_DICTIONARY.md)
 
-| KPI | Suggested definition | Validation requirement |
+Use these as candidate definitions only. Confirm column names, data grain, filters and business rules in the source files and target database before publishing results.
+
+| KPI | Working definition | Validation requirement |
 |---|---|---|
-| Total Orders | Count of distinct valid Order IDs | Confirm order grain and exclude/retain cancelled orders by business rule |
+| Total Orders | Count of distinct valid Order IDs | Confirm key uniqueness and treatment of cancelled, returned or unknown statuses |
 | Total Shipments | Count of shipment records or distinct shipment IDs | State which grain is used |
-| On-Time Delivery % | On-time delivered shipments ÷ eligible delivered shipments × 100 | Confirm on-time flag / threshold and denominator |
-| Total Freight Cost | Sum of freight cost at shipment grain | Currency is unspecified in source data |
-| Freight Cost per KM | Total freight cost ÷ total distance | Use weighted ratio, not average of row ratios, unless explicitly intended |
+| On-Time Delivery % | Eligible on-time delivered shipments divided by eligible delivered shipments, multiplied by 100 | Confirm the on-time rule and denominator |
+| Total Freight | Sum of freight at shipment grain | Currency is unspecified; do not attach a currency symbol |
+| Freight per Distance | Total freight divided by total distance | Use a weighted ratio unless a row-level average is explicitly intended |
 | Complaint Count | Count of complaint records | Confirm complaint ID uniqueness |
-| Average Resolution Days | Average of valid resolution duration values | Exclude unresolved or invalid durations according to stated rule |
-| Below Reorder Point | Count of inventory records where stock on hand is below reorder point | Confirm inventory record grain |
-| At/Below Safety Stock | Count of inventory records where stock on hand is at or below safety stock | Confirm inventory record grain |
+| Average Resolution Days | Average of valid resolution durations | Define treatment of unresolved or invalid durations |
+| Below Reorder Point | Count of inventory records where stock on hand is below reorder point | Confirm inventory grain and field names |
+| At/Below Safety Stock | Count of inventory records where stock on hand is at or below safety stock | Confirm inventory grain and field names |
 
-Do not present a net-profit KPI unless all required cost components and the calculation rule are available.
+Do not present sales less freight as net profit. The supplied data does not establish all cost components required for a net-profit calculation.

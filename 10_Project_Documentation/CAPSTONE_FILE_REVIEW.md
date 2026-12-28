@@ -1,37 +1,32 @@
-# Capstone intake review — Supply Chain & Logistics Analytics
+# Capstone File Review | Supply Chain & Logistics Analytics
 
-## Files received
-- 8 CSV datasets: carriers, customer_complaints, inventory, orders, products, shipments, suppliers, warehouses
-- 2 Power BI files:
-  - `Supply chain & Logistics Analytics(7).pbix`
-  - `Supply chain & Logistics Analytics through MY SQL Database(10).pbix`
-- 2 Python source files:
-  - `Supply chain & Logistics Analytics.py` (dataset cleaning routine)
-  - `Supply chain & Logistics Analytics through MYSQL to Python(3).py` (Streamlit analytics app)
-- 1 compiled Python file (`dashboard.cpython-314.pyc`), which is not required if the source `.py` is retained.
+[Project home](../README.md) · [Documentation index](README.md)
 
-## Power BI page inventory
-Both PBIX files contain five report pages:
-1. Supply Chain Performance
-2. Carrier & Logistics Performance
-3. Profitability Analysis
-4. Inventory Intelligence
-5. Supplier Intelligence
+## Included deliverables
 
-The first PBIX contains 18, 19, 15, 12 and 9 visuals across those pages respectively.
-The MySQL-connected PBIX contains 19, 19, 14, 12 and 9 visuals respectively.
+| Area | Included files |
+|---|---|
+| Prepared data | Eight CSVs in `03_Data_Cleaning/Cleaned_Datasets/` |
+| Profiling | Dataset audit CSV in `02_Data_Profiling/` |
+| Cleaning | `03_Data_Cleaning/dataset_cleaning.py` |
+| Excel preparation | `04_Excel_Power_Query/Supply_Chain_Source_Workbook.xlsx` |
+| Excel analysis | Two workbooks in `05_Excel_Analysis/` |
+| MySQL analysis | Numbered SQL query file, Markdown companion and audit CSV in `06_MySQL_Analysis/` |
+| Power BI | CSV-based and MySQL-based PBIX reports in `07_Power_BI_Dashboard/` |
+| Python | Streamlit application and `requirements.txt` in `08_Python_Analysis/` |
+| Final report | Capstone presentation in `09_Final_Report/` |
+| Documentation and checks | Reference files in this folder and CSV validation files in `validation/` |
 
-## Still needed for a fully reproducible portfolio package
-1. **Excel workbook (`.xlsx`)** used for the original cleaning / analysis work, if you want the Excel stage documented and evidenced.
-2. **Power BI page screenshots or a PDF export** from Power BI Desktop. The PBIX files contain report definitions and resources, but this environment cannot open Power BI Desktop to render an authentic screenshot of the live report. I have not substituted a fabricated screenshot.
-3. **MySQL schema/export or `.sql` creation script**, if you have one. The uploaded Python app references eight MySQL tables but does not contain the full database DDL or an export of your database.
-4. **Any Python notebook (`.ipynb`) or analysis outputs** if separate from the two uploaded `.py` scripts.
+## Data availability
 
-## Screenshot instructions
-Open each PBIX in Power BI Desktop, select each of the five pages, and use **File → Export → Export to PDF** (or capture each page with Windows Snipping Tool). Upload the PDF or five page images here. That will let the documentation use genuine screenshots from your report.
+The public repository contains the eight prepared CSVs (14,330 rows and 72 columns total). Original raw source files are not included. The `01_Raw_Data/` folder README explains this boundary.
 
-## Important data interpretation notes
-- Keep all source CSVs intact as the cleaned input layer.
-- Use LEFT JOINs for relationships with unmatched keys so records are not silently dropped.
-- Do not calculate true profit from sales minus freight alone; the available data does not include all cost components.
-- Aggregate shipments and complaints separately before joining them to orders to avoid row multiplication.
+The validation snapshot reports six missing cells in Suppliers, no exact duplicate rows, and unmatched keys between Orders and Products, Shipments and Orders, and Products and Suppliers. See [`../validation/results/RESULTS.md`](../validation/results/RESULTS.md) for counts.
+
+## Verification boundaries
+
+- The CSV validation script checks structure and selected key relationships; it does not verify business rules.
+- The SQL question script is included, but a MySQL database dump and complete schema-creation script are not.
+- The PBIX reports are included, but refresh, measures and visuals have not been independently validated here. No genuine Power BI screenshots are currently included.
+- Excel workbooks and the capstone presentation are included; reconcile their measures with validated outputs before using them as decision evidence.
+- The cleaning script's source and output paths should be checked before rerunning because the original raw input files are not in this repository.
