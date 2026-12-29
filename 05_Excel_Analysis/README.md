@@ -13,9 +13,13 @@ Explore the prepared supply-chain data in spreadsheet workbooks and present oper
 - [`Supply_Chain_Excel_Analysis_Workbook.xlsx`](Supply_Chain_Excel_Analysis_Workbook.xlsx) - multi-sheet analysis workbook.
 - [`Supply_Chain_Logistics_Analytics.xlsx`](Supply_Chain_Logistics_Analytics.xlsx) - analysis workbook with a static `Pivot Analysis` summary sheet and a `Pivot Tables` sheet containing native PivotTables.
 
-## ⚠️ Interpretation notes
+## ✅ Workbook verification
 
-**Workbook integrity warning:** inspection found thousands of `#REF!` formula references in the raw-data sheets, plus formula errors on the `Pivot Tables` sheet. Treat this workbook as needing repair; do not rely on its formula-driven dates, calculated values or PivotTable results until it is repaired and refreshed in Excel. The separate `Supply_Chain_Excel_Analysis_Workbook.xlsx` is not covered by this warning. Reconcile filters, date ranges, denominators and table grain before comparing workbook totals with SQL or Power BI results.
+The broken formula references in `Supply_Chain_Logistics_Analytics.xlsx` were replaced with corresponding values from the prepared CSVs, and all 11 native PivotTables were refreshed in Excel. The carrier-performance PivotTable was moved to avoid overlap with another table. The saved workbook has no `#REF!` formulas or cached Excel error values.
+
+The separate `Supply_Chain_Excel_Analysis_Workbook.xlsx` now includes the missing inventory KPI counts (126 below reorder point; 496 at or below safety stock) and a completed, mutually exclusive inventory-status breakdown (496 at/below safety stock, 7 below reorder point, 997 healthy). The KPI thresholds are independent and may overlap; the status breakdown checks safety stock first.
+
+Reconcile filters, date ranges, denominators and table grain before comparing workbook totals with SQL or Power BI results.
 
 Use the [data dictionary](../10_Project_Documentation/DATA_DICTIONARY.md) and [KPI definitions](../10_Project_Documentation/KPI_DEFINITIONS.md) when reviewing workbook measures.
 

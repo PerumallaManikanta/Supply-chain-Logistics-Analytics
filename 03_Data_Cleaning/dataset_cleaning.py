@@ -5,9 +5,8 @@ import pandas as pd
 
 
 ROOT_DIR = Path(__file__).resolve().parent
-DATA_DIR = ROOT_DIR / "Supply chain & Logistics Analytics cleaned datasets"
+DATA_DIR = ROOT_DIR / "Cleaned_Datasets"
 AUDIT_FILE = ROOT_DIR / "dataset_cleaning_audit.csv"
-SOURCE_WORKBOOK = ROOT_DIR / "Supply chain & Logistics Analytics.xlsx"
 
 NUMERIC_COLUMNS = {
     "rating",
@@ -37,11 +36,8 @@ def normalize_column_name(column):
     return name
 
 
-def clean_dataset(path, source_frame=None):
-    if source_frame is not None:
-        raw = source_frame.copy()
-    else:
-        raw = pd.read_csv(path, encoding="utf-8-sig")
+def clean_dataset(path):
+    raw = pd.read_csv(path, encoding="utf-8-sig")
     original_column_count = len(raw.columns)
 
     raw.columns = [normalize_column_name(column) for column in raw.columns]
@@ -115,13 +111,7 @@ def clean_all_datasets():
 
     audit_rows = []
     for path in csv_files:
-        source_frame = None
-        if path.name == "suppliers.csv" and SOURCE_WORKBOOK.is_file():
-            source_frame = pd.read_excel(
-                SOURCE_WORKBOOK,
-                sheet_name="suppliers",
-            )
-        audit_rows.append(clean_dataset(path, source_frame=source_frame))
+        audit_rows.append(clean_dataset(path))
     audit = pd.DataFrame(audit_rows)
     audit.to_csv(AUDIT_FILE, index=False)
     print(audit.to_string(index=False))

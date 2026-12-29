@@ -51,7 +51,7 @@ The structural validation snapshot reports six missing cells in Suppliers and no
 - Freight currency is unspecified. Do not add a currency symbol to freight values.
 - Sales less freight is not net profit; relevant cost components are missing.
 - The validation script checks CSV structure and selected relationships; it does not validate MySQL execution, Power BI measures or business rules.
-- The `Supply_Chain_Logistics_Analytics.xlsx` workbook contains broken `#REF!` formulas; see the [Excel Analysis notes](05_Excel_Analysis/README.md) before using its calculations.
+- The Excel analysis workbooks were repaired and checked; see the [Excel Analysis notes](05_Excel_Analysis/README.md) for workbook details and KPI definitions.
 
 ## 🚀 Run the dashboard locally
 

@@ -19,7 +19,7 @@ The prepared files contain 14,330 rows and 72 columns in total. See the [dataset
 
 ## 🔁 Reproducibility
 
-The source workbook [`supply chain all datasets.xlsx`](<../01_Raw_Data/supply chain all datasets.xlsx>) is included, but separate raw CSVs are not. The supplied script currently expects `Supply chain & Logistics Analytics.xlsx` beside the script and uses a different output-directory name. Update those paths to match this repository and verify the workbook sheet names before rerunning it. The included CSVs are the current inputs for the analysis stages.
+The source workbook [`supply chain all datasets.xlsx`](<../01_Raw_Data/supply chain all datasets.xlsx>) is included, but separate raw CSVs are not. The cleaning script reads and rewrites the eight prepared CSVs in `Cleaned_Datasets/`; it does not rebuild them from the source workbook, which has seven sheets and no customer complaints sheet. A test run against copies left all eight datasets unchanged.
 
 ## ➡️ Next stage
 
