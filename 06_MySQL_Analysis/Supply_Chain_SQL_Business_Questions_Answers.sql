@@ -215,7 +215,7 @@ LEFT JOIN products AS p ON p.product_id = i.product_id
 GROUP BY i.abc_class
 ORDER BY estimated_inventory_value DESC;
 
--- Q20. Which product categories have the most suppliers?
+-- Q20. Which supplier categories have the most suppliers?
 SELECT
     category,
     COUNT(*) AS supplier_count,

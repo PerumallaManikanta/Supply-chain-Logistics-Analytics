@@ -31,6 +31,7 @@ def main():
         ("orders.product_id -> products.product_id", "orders", "product_id", "products", "product_id"),
         ("shipments.order_id -> orders.order_id", "shipments", "order_id", "orders", "order_id"),
         ("products.supplier_id -> suppliers.supplier_id", "products", "supplier_id", "suppliers", "supplier_id"),
+        ("customer_complaints.order_id -> orders.order_id", "customer_complaints", "order_id", "orders", "order_id"),
         ("shipments.carrier_id -> carriers.carrier_id", "shipments", "carrier_id", "carriers", "carrier_id"),
         ("inventory.warehouse_id -> warehouses.warehouse_id", "inventory", "warehouse_id", "warehouses", "warehouse_id"),
         ("inventory.product_id -> products.product_id", "inventory", "product_id", "products", "product_id"),

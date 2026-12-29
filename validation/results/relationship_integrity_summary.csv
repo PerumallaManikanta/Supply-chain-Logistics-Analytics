@@ -2,6 +2,7 @@ relationship,distinct_child_keys,unmatched_distinct_keys
 orders.product_id -> products.product_id,420,120
 shipments.order_id -> orders.order_id,3892,199
 products.supplier_id -> suppliers.supplier_id,136,5
+customer_complaints.order_id -> orders.order_id,450,0
 shipments.carrier_id -> carriers.carrier_id,30,0
 inventory.warehouse_id -> warehouses.warehouse_id,20,0
 inventory.product_id -> products.product_id,298,0

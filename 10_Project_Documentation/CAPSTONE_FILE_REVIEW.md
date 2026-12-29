@@ -29,5 +29,5 @@ The validation snapshot reports six missing cells in Suppliers, no exact duplica
 - The CSV validation script checks structure and selected key relationships; it does not verify business rules.
 - The SQL question script is included, but a MySQL database dump and complete schema-creation script are not.
 - The PBIX reports are included, but refresh, measures and visuals have not been independently validated here. No genuine Power BI screenshots are currently included.
-- Excel workbooks and the capstone presentation are included; reconcile their measures with validated outputs before using them as decision evidence.
+- `Supply_Chain_Logistics_Analytics.xlsx` contains thousands of broken `#REF!` formula references in its raw-data tabs and formula errors on the PivotTables tab. Repair and refresh this workbook in Excel before relying on it. The other Excel workbook and presentation also need their figures reconciled with validated outputs.
 - The cleaning script expects a differently named workbook beside the script and a differently named output folder. Update and verify those paths before rerunning with the workbook in `01_Raw_Data/`.

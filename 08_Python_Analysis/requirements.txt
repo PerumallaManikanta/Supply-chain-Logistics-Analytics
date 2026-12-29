@@ -4,3 +4,5 @@ seaborn
 streamlit
 openpyxl
 mysql-connector-python
+SQLAlchemy
+PyMySQL

@@ -44,13 +44,14 @@ The files are in [`03_Data_Cleaning/Cleaned_Datasets/`](03_Data_Cleaning/Cleaned
 
 ## ✅ Validation and interpretation
 
-The structural validation snapshot reports six missing cells in Suppliers and no exact duplicate rows. It also reports 120 unmatched distinct `orders.product_id` values, 199 unmatched `shipments.order_id` values and 5 unmatched `products.supplier_id` values. See [validation results](validation/results/RESULTS.md).
+The structural validation snapshot reports six missing cells in Suppliers and no exact duplicate rows. It also reports 120 unmatched distinct `orders.product_id` values, 199 unmatched `shipments.order_id` values and 5 unmatched `products.supplier_id` values. All 450 distinct complaint order IDs match an order. See [validation results](validation/results/RESULTS.md).
 
 - Shipments may have multiple records per order. Aggregate to the intended grain before joining.
 - Treat customer complaints as a separate fact table to avoid multiplying order or shipment measures.
 - Freight currency is unspecified. Do not add a currency symbol to freight values.
 - Sales less freight is not net profit; relevant cost components are missing.
 - The validation script checks CSV structure and selected relationships; it does not validate MySQL execution, Power BI measures or business rules.
+- The `Supply_Chain_Logistics_Analytics.xlsx` workbook contains broken `#REF!` formulas; see the [Excel Analysis notes](05_Excel_Analysis/README.md) before using its calculations.
 
 ## 🚀 Run the dashboard locally
 
